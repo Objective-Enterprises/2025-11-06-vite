@@ -1,23 +1,18 @@
-import { useEffect, useState } from 'react'
+import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import HomePage from './HomePage'
+import AboutPage from './AboutPage'
 
 export default function App() {
-  const [image, setImage] = useState()
-  async function download() {
-    const response = await fetch('https://dog.ceo/api/breeds/image/random')
-    const data = await response.json()
-    setImage(data.message)
-  }
-  useEffect(() => {
-    download()
-  }, [])
-  if (!image) {
-    return <h1>Loading...</h1>
-  }
   return (
-    <>
-      <h1>Dog app</h1>
-      <button onClick={download}>New Image</button>
-      <img src={image} alt="A Random Dog" />
-    </>
+    <BrowserRouter>
+      <h1>Dog App (Vite)</h1>
+      <div>
+        <Link to="/">Home</Link> | <Link to="/about">About</Link>
+      </div>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
